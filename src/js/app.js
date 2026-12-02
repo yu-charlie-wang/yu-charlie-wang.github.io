@@ -32,6 +32,17 @@ const esc = (s = "") =>
         c
       ],
   );
+// Escape text but keep line breaks and links:
+//   "\n" or a literal <br> / <br/> becomes <br>;
+//   [link text](https://example.com) becomes a link that opens in a new tab.
+const escBreaks = (s = "") =>
+  esc(s)
+    .replace(/\s*&lt;br\s*\/?&gt;\s*/gi, "<br>")
+    .replace(/[ \t]*\r?\n[ \t]*/g, "<br>")
+    .replace(
+      /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g,
+      '<a class="lk txtlink" href="$2" target="_blank" rel="noopener">$1</a>',
+    );
 
 const ICON_IG =
   '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>';
@@ -93,11 +104,7 @@ function videoPage(query) {
     .map((v) => {
       const c = CATS.find((x) => x.key === v.category) || CATS[0];
       const title = `${esc(v.title)}${v.year ? ` (${esc(v.year)})` : ""}`;
-      const metaBits = [
-        v.runtime,
-        [v.role].filter(Boolean).join(", "),
-        v.location,
-      ].filter(Boolean);
+      const metaBits = [v.runtime, v.location].filter(Boolean);
       const trigger =
         v.provider === "drive"
           ? `<a class="stretch" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="ul vtitle">${title}</span></a>`
@@ -113,8 +120,7 @@ function videoPage(query) {
             </div>
             <div class="vtxt">
               <div class="meta cat"><span class="dot" style="background:${c.color}"></span>${c.label}</div>
-              ${v.description ? `<p>${esc(v.description)}</p>` : ""}
-            </div>
+              ${v.description ? `<p>${escBreaks(v.description)}</p>` : ""}            </div>
           </div>
         </div>
       </article>`;
@@ -166,7 +172,7 @@ function introBlock(p, extra = "") {
   return `
     <section class="intro">
       <h1>${esc(p.title)}</h1>
-      <div>${p.intro ? `<p>${esc(p.intro)}</p>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}</div>
+      <div>${p.intro ? `<p>${escBreaks(p.intro)}</p>` : ""}${meta ? `<div class="meta">${meta}</div>` : ""}</div>
     </section>`;
 }
 

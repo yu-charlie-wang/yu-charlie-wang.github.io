@@ -171,7 +171,7 @@ async function buildVideos() {
       else warnings.push(`content/videos.json: ${label} cover "${v.cover}" not found in content/videos/`);
     }
     out.push({
-      title: v.title, year: v.year, runtime: v.runtime, role: v.role, location: v.location,
+      title: v.title, year: v.year, runtime: v.runtime, location: v.location,
       category: v.category, provider: v.provider, youtubeId: v.youtubeId, url: v.url,
       description: v.description, cover,
     });

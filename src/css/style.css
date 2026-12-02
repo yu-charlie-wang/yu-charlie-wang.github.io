@@ -803,6 +803,12 @@ body.is-home .site-footer {
 .lk:hover {
   color: var(--primary);
 }
+/* links written as [text](url) inside intros and descriptions */
+.txtlink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 .links {
   display: flex;
   align-items: center;

@@ -27,6 +27,8 @@ If something in your change is wrong, the site does **not** break. The old versi
 }
 ```
 
+To add a link inside `intro` (or a video's `description`), write `[link text](https://...)`, e.g. `"published in [the Mercury News](https://www.mercurynews.com/...)"`. Use `<br>` for a line break.
+
 For a photo book made of PDF spreads, add `"layout": "carousel"`. Each spread is one image, shown one at a time with arrows.
 
 **Export settings (Lightroom preset):** JPEG, long edge 2400 px, quality 80, sRGB. Spreads for photo books: long edge 3000 px. Do not upload original files. Everything in the repository is public.
